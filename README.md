@@ -52,6 +52,13 @@ swapped structure, the basis spread between the swap's floating leg and the bond
 
 ---
 
+### Rate sensitivity
+
+![Debt service vs. SIFMA](assets/debt_service_vs_sifma.svg)
+
+- Today, variable rate is the cheapest structure, but stressing SIFMA by +2% drops its DSCR to about **1.08x** and makes it infeasible
+- The model recommends **variable + swap**: about $52K/year cheaper than fixed, with payments locked if rates rise
+
 ## 2. Debt Portfolio Monitor
 
 `Debt_Portfolio_Monitor.xlsx`
