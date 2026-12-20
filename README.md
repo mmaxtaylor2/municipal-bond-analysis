@@ -1,12 +1,12 @@
 # Municipal Bond Analysis
 
-Two Excel models covering both ends of a municipal bond's life: structuring a new financing, and monitoring the portfolio afterward. Both use **illustrative sample data**.
+**Skills:** Excel (formulas only, no macros) · debt structuring · DSCR · interest rate swaps · refunding analysis · portfolio monitoring
+
+Two Excel models covering both ends of a municipal bond's life: structuring a new financing and monitoring the portfolio afterward. Both use made-up sample data that I built to practice the workflow.
 
 ![Debt service vs. SIFMA](assets/debt_service_vs_sifma.svg)
 
-## 1. Bond Cash Flow Model
-
-Compares three ways to finance a $50M tax-exempt bond:
+**1. Bond Cash Flow Model:** three ways to finance a $50M tax-exempt bond
 
 | Structure | All-in rate | Annual debt service | DSCR | DSCR after +200 bps |
 |---|---|---|---|---|
@@ -14,22 +14,25 @@ Compares three ways to finance a $50M tax-exempt bond:
 | Variable (unhedged) | 3.20% | $2.62M | 1.38x | **1.08x** |
 | Variable + swap | 3.85% | $2.84M | 1.27x | 1.27x |
 
-- **Unhedged variable is cheapest today but fails the stress test** (1.08x vs. a 1.15x minimum)
-- **Variable + swap is the cheapest option that still works:** about $52K/year cheaper than fixed
-- **Refunding:** refinancing $40M of 5.25% bonds at 3.90% saves about 11% in present value
+- **Unhedged variable is cheapest today but fails the stress test** (1.08x against a 1.15x minimum)
+- **Variable plus a swap is the cheapest option that still passes,** about $52K a year cheaper than fixed
+- **Refunding $40M of 5.25% bonds at 3.90%** saves about 11% in present value, well above a 3% threshold
 
-## 2. Debt Portfolio Monitor
+**2. Debt Portfolio Monitor:** monthly checks on a $793M portfolio of 18 bonds, with flags for low DSCR, rate-shock failures, expiring bank backstops and bank concentration
 
-Monthly monitoring for a $793M portfolio of 18 bonds, with automatic exception flags (low DSCR, rate-shock failures, liquidity facility renewals, counterparty concentration).
+- **One bank backs 53% of the hedged debt** against a 25% limit, the biggest issue in the portfolio
+- **Other flags:** one bond below the minimum DSCR, one that fails only under a rate shock, and four bank backstops due for renewal within 12 months
 
-- **One counterparty backs 53% of hedged par** against a 25% limit. That concentration was the biggest finding
-- **Other flags:** one bond below minimum DSCR, one that fails only under a rate shock, and four facilities due for renewal within 12 months
+**Notes:** both workbooks open on a "Start Here" tab. Model logic, flag rules and simplifications: [METHODOLOGY.md](METHODOLOGY.md).
 
-## Files
+## Pipeline
 
-- `Bond_Cash_Flow_Model.xlsx`
-- `Debt_Portfolio_Monitor.xlsx`
-
-Both use Excel formulas only (no macros) and open on a "Start Here" tab.
-
-Full model logic, flag rules and simplifications: [METHODOLOGY.md](METHODOLOGY.md)
+```mermaid
+flowchart LR
+    S0["Inputs tab<br/>rates, NOI, terms"]
+    S1["Debt service<br/>3 structures"]
+    S2["DSCR and<br/>+200 bps stress"]
+    S3["Debt capacity<br/>and refunding"]
+    S4["Portfolio monitor<br/>exception flags"]
+    S0 --> S1 --> S2 --> S3 --> S4
+```
