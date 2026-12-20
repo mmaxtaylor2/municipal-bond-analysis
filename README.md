@@ -2,8 +2,6 @@
 
 **Skills:** Excel (formulas only, no macros) · debt structuring · DSCR · interest rate swaps · refunding analysis · portfolio monitoring
 
-**Keywords:** Debt structuring · Debt service coverage (DSCR) · Interest rate swaps · Refunding analysis · Portfolio monitoring
-
 Two Excel models covering both ends of a municipal bond's life: structuring a new financing and monitoring the portfolio afterward. Both use made-up sample data that I built to practice the workflow.
 
 ![Debt service vs. SIFMA](assets/debt_service_vs_sifma.svg)
